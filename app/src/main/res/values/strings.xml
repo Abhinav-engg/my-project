@@ -1,3 +1,68 @@
 <resources>
     <string name="app_name">RidanAi</string>
+
+    <string name="intro_slide_autoplay_title">It’s built to\nnever end.</string>
+    <string name="intro_slide_autoplay_subtitle">Autoplay removes the stopping point. You have to be the brake.</string>
+    <string name="intro_slide_autoplay_highlight">You</string>
+
+    <string name="intro_slide_feed_lock_title">Cut the feed.\nKeep the phone.</string>
+    <string name="intro_slide_feed_lock_subtitle">Reels and Shorts get locked. DMs, search and subscriptions still work.</string>
+    <string name="intro_slide_feed_lock_highlight">DMs, search and subscriptions</string>
+
+    <string name="intro_slide_pause_title">Pause before\nyou scroll.</string>
+    <string name="intro_slide_pause_subtitle">Open a locked feed and Ridan gives you 5 seconds and your own reason, before anything else.</string>
+    <string name="intro_slide_pause_highlight">5 seconds</string>
+
+    <string name="intro_slide_progress_title">See what you\ngot back.</string>
+    <string name="intro_slide_progress_subtitle">Time, streaks and urges beaten, counted honestly. No vanity numbers.</string>
+    <string name="intro_slide_progress_highlight">counted honestly</string>
+
+    <string name="intro_slide_penalty_title">Skin in\nthe game.</string>
+    <string name="intro_slide_penalty_subtitle">Slip and pay ₹50. 80% goes to mid-day meals, 20% keeps Ridan running. Stay under your cap and you pay ₹0.</string>
+    <string name="intro_slide_penalty_highlight">80% goes to mid-day meals</string>
+
+    <string name="feed_app_instagram_name">Instagram</string>
+    <string name="feed_app_instagram_initials">IG</string>
+    <string name="feed_app_instagram_tag">REELS</string>
+    <string name="feed_app_instagram_locked">Locked: Reels</string>
+    <string name="feed_app_instagram_usable">Usable: DMs · Search · Subs</string>
+
+    <string name="feed_app_youtube_name">YouTube</string>
+    <string name="feed_app_youtube_initials">YT</string>
+    <string name="feed_app_youtube_tag">SHORTS</string>
+    <string name="feed_app_youtube_locked">Locked: Shorts</string>
+    <string name="feed_app_youtube_usable">Usable: Search · Subs</string>
+
+    <string name="feed_app_facebook_name">Facebook</string>
+    <string name="feed_app_facebook_initials">FB</string>
+    <string name="feed_app_facebook_tag">REELS</string>
+    <string name="feed_app_facebook_locked">Locked: Reels</string>
+    <string name="feed_app_facebook_usable">Usable: Feed · Messages · Groups</string>
+
+    <string name="feed_app_snapchat_name">Snapchat</string>
+    <string name="feed_app_snapchat_initials">SC</string>
+    <string name="feed_app_snapchat_tag">SPOTLIGHT</string>
+    <string name="feed_app_snapchat_locked">Locked: Spotlight</string>
+    <string name="feed_app_snapchat_usable">Usable: Chat · Snaps · Stories</string>
+
+    <string name="feed_app_x_name">X</string>
+    <string name="feed_app_x_initials">X</string>
+    <string name="feed_app_x_tag">FOR YOU</string>
+    <string name="feed_app_x_locked">Locked: For You</string>
+    <string name="feed_app_x_usable">Usable: Following · DMs · Search</string>
+
+    <string name="preset_reason_exam_prep">Finish exam prep without losing evenings</string>
+    <string name="preset_reason_sleep_early">Stop sleeping at 2 AM with eye strain</string>
+    <string name="preset_reason_present_family">Be present with family</string>
+
+    <string name="penalty_option_25">₹25</string>
+    <string name="penalty_option_50">₹50</string>
+    <string name="penalty_option_100">₹100</string>
+
+    <string name="weekly_cap_150">₹150 / week</string>
+    <string name="weekly_cap_150_detail">Up to 3 slips</string>
+    <string name="weekly_cap_250">₹250 / week</string>
+    <string name="weekly_cap_250_detail">Recommended</string>
+    <string name="weekly_cap_500">₹500 / week</string>
+    <string name="weekly_cap_500_detail">Up to 10 slips</string>
 </resources>
