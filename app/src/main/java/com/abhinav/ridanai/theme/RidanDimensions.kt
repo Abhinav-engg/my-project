@@ -87,6 +87,9 @@ object RidanDimensions {
     val MetricCardHeightLarge = 192.dp
     val MetricCardHeightSmall = 88.dp
     val MetricBannerHeight = 72.dp
+    val DividerThickness = 1.dp
+    val LockOverlayOffset = 6.dp
+    val GuardCheckDotSize = 8.dp
     val EmptyStateCardMinHeight = 274.dp
     val PenaltyCardMinHeight = 267.dp
     val DarkIllustrationCardHeight = 320.dp
@@ -98,6 +101,9 @@ object RidanDimensions {
     val PenaltyCircleSize = 54.dp
     val IntroCardSampleWidth = 176.dp
     val IntroCardSampleHeight = 84.dp
+    val AutoplayViewportHeight = 254.dp
+    val AutoplayCardHeight = 82.dp
+    val AutoplayCardPitch = 96.dp
     val IntroPhoneOutlineWidth = 126.dp
     val IntroPhoneOutlineHeight = 196.dp
     val IntroStreakRingSize = 24.dp

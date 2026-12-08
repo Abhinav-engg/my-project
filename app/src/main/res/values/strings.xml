@@ -6,7 +6,6 @@
     <string name="status_ready">READY</string>
     <string name="cd_back">Back</string>
     <string name="cd_close">Close</string>
-    <string name="cd_brand_logo">Ridan</string>
     <string name="format_step_counter">%1$02d / %2$02d</string>
     <string name="format_character_count">%1$d / %2$d</string>
 
@@ -27,8 +26,8 @@
     <string name="intro_slide_progress_highlight">counted honestly</string>
 
     <string name="intro_slide_penalty_title">Skin in\nthe game.</string>
-    <string name="intro_slide_penalty_subtitle">Slip and pay ₹50. 80% goes to mid-day meals, 20% keeps Ridan running. Stay under your cap and you pay ₹0.</string>
-    <string name="intro_slide_penalty_highlight">80% goes to mid-day meals</string>
+    <string name="intro_slide_penalty_subtitle" formatted="false">Slip and pay ₹50. 80% goes to mid-day meals, 20% keeps Ridan running. Stay under your cap and you pay ₹0.</string>
+    <string name="intro_slide_penalty_highlight" formatted="false">80% goes to mid-day meals</string>
 
     <string name="feed_app_instagram_name">Instagram</string>
     <string name="feed_app_instagram_initials">IG</string>
@@ -75,7 +74,6 @@
     <string name="weekly_cap_500">₹500 / week</string>
     <string name="weekly_cap_500_detail">Up to 10 slips</string>
 
-    <string name="intro_pause_countdown_sample">3</string>
     <string name="intro_pause_reason_sample">“Finish my exam prep.”</string>
 
     <string name="intro_metric_reclaimed_label">RECLAIMED TODAY</string>
@@ -89,8 +87,8 @@
     <string name="intro_metric_under_cap">UNDER CAP</string>
 
     <string name="intro_penalty_sample_amount">₹50</string>
-    <string name="intro_penalty_meals_share">80% MEALS</string>
-    <string name="intro_penalty_ops_share">20% OPS</string>
+    <string name="intro_penalty_meals_share" formatted="false">80% MEALS</string>
+    <string name="intro_penalty_ops_share" formatted="false">20% OPS</string>
 
     <string name="welcome_eyebrow">GET RID OF THE SCROLL</string>
     <string name="welcome_title">Take your\ntime back.</string>
@@ -99,7 +97,96 @@
     <string name="welcome_log_in">Log in</string>
     <string name="welcome_footer_note">No card charged today. Stakes activate only when you unlock.</string>
 
-    <string name="setup_preview_title">Which feeds pull\nyou in?</string>
-    <string name="setup_preview_subtitle">Setup screens are next in the flow.</string>
-    <string name="setup_preview_back">Back to welcome</string>
+    <string name="feed_selection_title">Which feeds pull\nyou in?</string>
+    <string name="feed_selection_subtitle">Pick the feeds to lock. Everything else in these apps stays usable.</string>
+    <string name="feed_selection_empty_title">No supported feed apps found</string>
+    <string name="feed_selection_empty_subtitle">Ridan didn\'t find Instagram, YouTube, Facebook, Snapchat, or X on this phone.</string>
+    <string name="feed_selection_request_app_cta">Request an app</string>
+    <string name="feed_selection_footer_prefix">Showing apps installed on this phone. </string>
+    <string name="feed_selection_footer_link">Not listed? Tell us.</string>
+    <string name="feed_selection_cta_empty">Pick at least one feed</string>
+    <string name="feed_selection_cta_single">Continue with 1 feed</string>
+    <string name="feed_selection_cta_multiple">Continue with %1$d feeds</string>
+    <string name="feed_request_sheet_title">Which app should we add?</string>
+    <string name="feed_request_sheet_placeholder">Reddit Watch</string>
+    <string name="feed_request_sheet_note">Note: Browser feeds (Chrome, Safari) aren\'t covered yet.</string>
+    <string name="feed_request_sheet_submit">Send request</string>
+    <string name="feed_request_confirmed_format">Request noted — we\'ll prioritize %1$s.</string>
+
+    <string name="usage_access_title">See which feeds\nyou open.</string>
+    <string name="usage_access_subtitle">Ridan checks app usage locally on your phone to count daily feed time accurately.</string>
+    <string name="usage_access_card_title">Usage access</string>
+    <string name="usage_access_card_subtitle">Required · Counts daily feed minutes</string>
+    <string name="usage_access_bullet_local">Calculated locally on your phone</string>
+    <string name="usage_access_bullet_selected">Tracks only the feed apps you pick</string>
+    <string name="usage_access_bullet_limit">Powers your daily limit and streak</string>
+    <string name="usage_access_cta">Continue</string>
+
+    <string name="reason_limit_title">Why do you\nwant to stop?</string>
+    <string name="reason_limit_subtitle">Ridan shows you this line when you try to open a locked feed.</string>
+    <string name="reason_limit_write_own">+ Write your own</string>
+    <string name="reason_limit_daily_eyebrow">DAILY FEED LIMIT</string>
+    <string name="reason_limit_saves_format">Saves ~%1$s a day</string>
+    <string name="reason_limit_minutes_value">%1$d min</string>
+    <string name="reason_limit_per_day">/ day</string>
+    <string name="reason_limit_range">10 – 60 MIN</string>
+    <string name="reason_limit_shared_one">One limit, for your selected feed</string>
+    <string name="reason_limit_shared_both">One limit, shared across both feeds</string>
+    <string name="reason_limit_shared_many">One limit, shared across %1$d feeds</string>
+    <string name="reason_limit_bedtime_title">Bedtime lock · 11 PM–6 AM</string>
+    <string name="reason_limit_bedtime_subtitle">Covers your 11:40 PM peak.</string>
+    <string name="reason_limit_cta_disabled">Choose a reason to continue</string>
+    <string name="reason_limit_cta_enabled">Set my commitment</string>
+    <string name="custom_reason_sheet_title">Your reason</string>
+    <string name="custom_reason_sheet_placeholder">e.g. Finish my book before sleep</string>
+    <string name="custom_reason_sheet_helper">Shown during your 5-second pause.</string>
+    <string name="custom_reason_sheet_save">Save reason</string>
+    <string name="duration_hours_minutes_format">%1$dh %2$dm</string>
+    <string name="duration_minutes_format">%1$dm</string>
+
+    <string name="stakes_title">Make it cost\nsomething.</string>
+    <string name="stakes_subtitle">Each time you unlock a locked feed early, you pay your penalty. Stay under your cap and you pay ₹0.</string>
+    <string name="stakes_limit_pill_format">%1$d min / day</string>
+    <string name="stakes_eyebrow">PENALTY PER EARLY UNLOCK</string>
+    <string name="stakes_charity_split" formatted="false">80% → Charity</string>
+    <string name="stakes_ops_split" formatted="false">20% → payments and servers</string>
+    <string name="stakes_amount_inr_format">₹%1$d</string>
+    <string name="stakes_weekly_max_format">Weekly max · ₹%1$d</string>
+    <string name="stakes_weekly_max_subtitle">You never pay more than this in a week.</string>
+    <string name="stakes_footer_note">You can change or pause stakes anytime in Settings.</string>
+    <string name="stakes_cta">Commit &amp; set up guard</string>
+    <string name="weekly_cap_sheet_title">Weekly max</string>
+    <string name="weekly_cap_sheet_subtitle">You never pay more than this in a week. Once you hit your cap, feeds stay locked until Monday.</string>
+    <string name="weekly_cap_save_format">Save ₹%1$d weekly max</string>
+
+    <string name="guard_title">Turn on\nyour guard.</string>
+    <string name="guard_subtitle">Three switches. About 40 seconds. Ridan opens each setting for you.</string>
+    <string name="guard_accessibility_title">Accessibility</string>
+    <string name="guard_accessibility_subtitle">Required · The lock</string>
+    <string name="guard_overlay_title">Display over apps</string>
+    <string name="guard_overlay_subtitle">Shows your 5-second pause</string>
+    <string name="guard_battery_title">Keep Ridan running</string>
+    <string name="guard_battery_xiaomi_subtitle">Xiaomi · 2 extra steps</string>
+    <string name="guard_battery_default_subtitle">Prevents background sleep</string>
+    <string name="guard_action_turn_on">Turn on</string>
+    <string name="guard_action_enabled">On</string>
+    <string name="guard_cta">Go to the payment screen</string>
+
+    <string name="accessibility_consent_title">How Ridan uses\nAccessibility.</string>
+    <string name="accessibility_consent_subtitle">To lock Reels, Shorts, and feeds while keeping the rest of your apps usable, Ridan needs Accessibility permission.</string>
+    <string name="accessibility_consent_point_1_title">Detects feed tabs only</string>
+    <string name="accessibility_consent_point_1_body">Checks only the active feed screen in the apps you chose to lock.</string>
+    <string name="accessibility_consent_point_2_title">Never reads private content</string>
+    <string name="accessibility_consent_point_2_body">Does not read DMs, passwords, search queries, or personal messages.</string>
+    <string name="accessibility_consent_point_3_title">Runs 100% on-device</string>
+    <string name="accessibility_consent_point_3_body">Screen data never leaves your phone and can be turned off anytime.</string>
+    <string name="accessibility_consent_cta">I agree &amp; open settings</string>
+
+    <string name="done_eyebrow">GUARD READY</string>
+    <string name="done_title">You\'re all\nset up.</string>
+    <string name="done_subtitle">Your daily feed limit, pause reason, and commitment are locked in.</string>
+    <string name="done_summary_feeds_format">%1$d feeds locked</string>
+    <string name="done_summary_limit_format">%1$d min / day limit</string>
+    <string name="done_summary_penalty_format">₹%1$d penalty · ₹%2$d weekly max</string>
+    <string name="done_cta_restart">Review from start</string>
 </resources>

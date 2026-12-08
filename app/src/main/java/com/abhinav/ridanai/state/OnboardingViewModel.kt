@@ -32,6 +32,10 @@ class OnboardingViewModel : ViewModel() {
                     )
                 }
 
+                OnboardingEvent.ResetIntroStory -> {
+                    state.copy(introSlideIndex = OnboardingDefaults.InitialIntroSlideIndex)
+                }
+
                 is OnboardingEvent.SetInstalledFeedApps -> {
                     val validIds = event.apps.mapTo(HashSet()) { it.id }
                     state.copy(

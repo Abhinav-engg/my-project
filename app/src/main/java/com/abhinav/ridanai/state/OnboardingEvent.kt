@@ -6,6 +6,7 @@ import com.abhinav.ridanai.data.model.PermissionType
 sealed interface OnboardingEvent {
     data object NextIntroSlide : OnboardingEvent
     data object PreviousIntroSlide : OnboardingEvent
+    data object ResetIntroStory : OnboardingEvent
     data class SetInstalledFeedApps(val apps: List<FeedApp>) : OnboardingEvent
     data class ToggleFeedApp(val appId: String) : OnboardingEvent
     data object OpenRequestAppSheet : OnboardingEvent

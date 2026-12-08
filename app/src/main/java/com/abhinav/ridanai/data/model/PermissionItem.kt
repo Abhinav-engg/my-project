@@ -5,6 +5,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 enum class PermissionType {
+    USAGE_ACCESS,
     ACCESSIBILITY,
     OVERLAY,
     BATTERY_OPTIMIZATION
