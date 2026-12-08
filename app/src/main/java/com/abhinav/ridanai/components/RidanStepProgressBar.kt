@@ -1,5 +1,7 @@
 package com.abhinav.ridanai.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -7,11 +9,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import com.abhinav.ridanai.theme.RidanDimensions
 import com.abhinav.ridanai.theme.RidanShapeTokens
 import com.abhinav.ridanai.theme.RidanTheme
+
+private const val SegmentTransitionMillis = 240
 
 @Composable
 fun RidanStepProgressBar(
@@ -29,11 +34,15 @@ fun RidanStepProgressBar(
     ) {
         for (index in 1..totalSteps) {
             val isActive = index <= activeSteps
-            val segmentColor = if (isActive) {
-                RidanTheme.colors.progressActive
-            } else {
-                RidanTheme.colors.progressInactive
-            }
+            val segmentColor by animateColorAsState(
+                targetValue = if (isActive) {
+                    RidanTheme.colors.progressActive
+                } else {
+                    RidanTheme.colors.progressInactive
+                },
+                animationSpec = tween(durationMillis = SegmentTransitionMillis),
+                label = index.toString()
+            )
 
             Box(
                 modifier = Modifier

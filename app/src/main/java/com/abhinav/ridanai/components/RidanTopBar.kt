@@ -32,8 +32,8 @@ sealed interface RidanTopBarTrailing {
 
 @Composable
 fun RidanTopBar(
-    trailing: RidanTopBarTrailing = RidanTopBarTrailing.None,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    trailing: RidanTopBarTrailing = RidanTopBarTrailing.None
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),

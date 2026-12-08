@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.IntOffset
 import com.abhinav.ridanai.theme.RidanDimensions
 import com.abhinav.ridanai.theme.RidanShapeTokens
 import com.abhinav.ridanai.theme.RidanTheme
@@ -80,7 +81,7 @@ fun RidanToggle(
     ) {
         Box(
             modifier = Modifier
-                .offset(x = thumbOffset)
+                .offset { IntOffset(thumbOffset.roundToPx(), 0) }
                 .size(RidanDimensions.ToggleThumbSize)
                 .shadow(
                     elevation = RidanDimensions.ElevationSubtle,

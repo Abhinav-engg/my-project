@@ -1,5 +1,8 @@
 package com.abhinav.ridanai.screens.story
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -8,39 +11,59 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import com.abhinav.ridanai.components.RidanCheckIcon
 import com.abhinav.ridanai.components.RidanLockIcon
 import com.abhinav.ridanai.theme.RidanColors
 import com.abhinav.ridanai.theme.RidanDimensions
 import com.abhinav.ridanai.theme.RidanShapeTokens
 import com.abhinav.ridanai.theme.RidanTheme
+import kotlin.math.roundToInt
 
 private const val OuterLeftRotationDegrees = -14f
 private const val InnerLeftRotationDegrees = -7f
 private const val InnerRightRotationDegrees = 7f
 private const val OuterRightRotationDegrees = 14f
+private const val CenterCardStartScale = 0.92f
+private const val CenterCardScaleDelta = 0.08f
 
 @Composable
 fun WelcomeStackIllustration(
     modifier: Modifier = Modifier
 ) {
     val inkColor = RidanTheme.colors.ink
+    val fanProgress = remember { Animatable(0f) }
+
+    LaunchedEffect(Unit) {
+        fanProgress.animateTo(
+            targetValue = 1f,
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessLow
+            )
+        )
+    }
+
+    val progress = fanProgress.value
 
     Box(
         modifier = modifier
@@ -48,7 +71,11 @@ fun WelcomeStackIllustration(
             .height(RidanDimensions.WelcomeStackHeight),
         contentAlignment = Alignment.Center
     ) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .alpha(progress.coerceIn(0f, 1f))
+        ) {
             val strokePx = RidanDimensions.StrokeMedium.toPx()
             drawLine(
                 color = inkColor,
@@ -90,8 +117,8 @@ fun WelcomeStackIllustration(
         cardSlots.forEach { (fill, rotation, xOffset) ->
             Box(
                 modifier = Modifier
-                    .offset(x = xOffset)
-                    .rotate(rotation)
+                    .offset { IntOffset((xOffset.toPx() * progress).roundToInt(), 0) }
+                    .rotate(rotation * progress)
                     .width(RidanDimensions.WelcomeCardWidth)
                     .height(RidanDimensions.WelcomeCardHeight)
                     .clip(RidanShapeTokens.Card)
@@ -106,6 +133,7 @@ fun WelcomeStackIllustration(
 
         Column(
             modifier = Modifier
+                .scale(CenterCardStartScale + CenterCardScaleDelta * progress)
                 .width(RidanDimensions.WelcomeCardWidth)
                 .height(RidanDimensions.WelcomeCardHeight)
                 .shadow(

@@ -1,5 +1,11 @@
 package com.abhinav.ridanai.screens.story
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -7,7 +13,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,9 +21,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -28,11 +35,13 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.unit.IntOffset
 import com.abhinav.ridanai.components.RidanLockIcon
 import com.abhinav.ridanai.theme.RidanColors
 import com.abhinav.ridanai.theme.RidanDimensions
 import com.abhinav.ridanai.theme.RidanShapeTokens
 import com.abhinav.ridanai.theme.RidanTheme
+import kotlin.math.roundToInt
 
 private const val PhoneLinePrimaryFraction = 0.72f
 private const val PhoneLineSecondaryFraction = 0.48f
@@ -40,6 +49,11 @@ private const val TriangleTopFraction = 0.34f
 private const val TriangleBottomFraction = 0.56f
 private const val TriangleLeftFraction = 0.38f
 private const val TriangleRightFraction = 0.64f
+private const val FloatDurationMillis = 1600
+private const val LockPulseDurationMillis = 1200
+private const val LockScaleMin = 0.96f
+private const val LockScaleMax = 1.05f
+private const val AnimationLabelFeedLock = "feedLockMotion"
 
 @Composable
 fun FeedLockIllustration(
@@ -47,6 +61,27 @@ fun FeedLockIllustration(
 ) {
     val inkColor = RidanTheme.colors.ink
     val emeraldColor = RidanColors.Emerald
+    val infiniteTransition = rememberInfiniteTransition(label = AnimationLabelFeedLock)
+
+    val floatProgress by infiniteTransition.animateFloat(
+        initialValue = -1f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = FloatDurationMillis, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = AnimationLabelFeedLock
+    )
+
+    val lockScale by infiniteTransition.animateFloat(
+        initialValue = LockScaleMin,
+        targetValue = LockScaleMax,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = LockPulseDurationMillis, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = AnimationLabelFeedLock
+    )
 
     Box(
         modifier = modifier
@@ -84,7 +119,10 @@ fun FeedLockIllustration(
                     Canvas(modifier = Modifier.fillMaxSize()) {
                         val playPath = Path().apply {
                             moveTo(size.width * TriangleLeftFraction, size.height * TriangleTopFraction)
-                            lineTo(size.width * TriangleRightFraction, size.height * (TriangleTopFraction + TriangleBottomFraction) * 0.5f)
+                            lineTo(
+                                size.width * TriangleRightFraction,
+                                size.height * (TriangleTopFraction + TriangleBottomFraction) * 0.5f
+                            )
                             lineTo(size.width * TriangleLeftFraction, size.height * TriangleBottomFraction)
                             close()
                         }
@@ -130,6 +168,7 @@ fun FeedLockIllustration(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .offset(x = RidanDimensions.Space14, y = -RidanDimensions.Space40)
+                        .scale(lockScale)
                 )
             }
 
@@ -137,7 +176,11 @@ fun FeedLockIllustration(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(RidanDimensions.Space28)
             ) {
-                Canvas(modifier = Modifier.size(RidanDimensions.Space56)) {
+                Canvas(
+                    modifier = Modifier
+                        .offset { IntOffset(0, (floatProgress * RidanDimensions.Space4.toPx()).roundToInt()) }
+                        .size(RidanDimensions.Space56)
+                ) {
                     val strokePx = RidanDimensions.StrokeMedium.toPx()
                     val bubbleWidth = size.width * 0.88f
                     val bubbleHeight = size.height * 0.68f
@@ -162,7 +205,11 @@ fun FeedLockIllustration(
                     drawCircle(color = inkColor, radius = dotRadius, center = Offset(bubbleWidth * 0.70f, dotY))
                 }
 
-                Canvas(modifier = Modifier.size(RidanDimensions.Space48)) {
+                Canvas(
+                    modifier = Modifier
+                        .offset { IntOffset(0, (-floatProgress * RidanDimensions.Space4.toPx()).roundToInt()) }
+                        .size(RidanDimensions.Space48)
+                ) {
                     val strokePx = RidanDimensions.StrokeMedium.toPx()
                     val glassCenter = Offset(size.width * 0.40f, size.height * 0.40f)
                     val glassRadius = size.width * 0.32f
@@ -187,6 +234,7 @@ fun FeedLockIllustration(
 
                 Canvas(
                     modifier = Modifier
+                        .offset { IntOffset(0, (floatProgress * RidanDimensions.Space4.toPx()).roundToInt()) }
                         .width(RidanDimensions.Space56)
                         .height(RidanDimensions.Space40)
                 ) {

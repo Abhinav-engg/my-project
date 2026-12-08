@@ -1,5 +1,12 @@
 package com.abhinav.ridanai.screens.story
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,13 +23,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
@@ -40,11 +50,34 @@ private const val BranchBottomYFraction = 0.54f
 private const val BranchControlYFraction = 0.38f
 private const val SemicircleStartDegrees = 0f
 private const val SemicircleSweepDegrees = 180f
+private const val FlowDurationMillis = 1700
+private const val SteamDurationMillis = 1300
+private const val AnimationLabelPenaltyFlow = "penaltyFlow"
 
 @Composable
 fun EarlyPenaltyIllustration(
     modifier: Modifier = Modifier
 ) {
+    val infiniteTransition = rememberInfiniteTransition(label = AnimationLabelPenaltyFlow)
+    val flowProgress by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = FlowDurationMillis, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = AnimationLabelPenaltyFlow
+    )
+    val steamOffset by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = SteamDurationMillis, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = AnimationLabelPenaltyFlow
+    )
+
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -80,6 +113,19 @@ fun EarlyPenaltyIllustration(
                     cap = StrokeCap.Round
                 )
             )
+
+            val pathMeasure = PathMeasure()
+            pathMeasure.setPath(leftPath, false)
+            if (pathMeasure.length > 0f) {
+                val pulsePosition = pathMeasure.getPosition(pathMeasure.length * flowProgress)
+                if (pulsePosition.isSpecified) {
+                    drawCircle(
+                        color = RidanColors.EmeraldBright,
+                        radius = RidanDimensions.Space6.toPx(),
+                        center = pulsePosition
+                    )
+                }
+            }
 
             val rightPath = Path().apply {
                 moveTo(centerX + RidanDimensions.Space8.toPx(), startY)
@@ -139,12 +185,13 @@ fun EarlyPenaltyIllustration(
                 ) {
                     val steamStroke = RidanDimensions.StrokeMedium.toPx()
                     val steamOffsets = listOf(0.32f, 0.50f, 0.68f)
+                    val swayPx = (steamOffset - HalfFraction) * RidanDimensions.Space6.toPx()
                     steamOffsets.forEach { xRatio ->
                         val steamX = size.width * xRatio
                         val steamPath = Path().apply {
                             moveTo(steamX, size.height * 0.28f)
                             quadraticTo(
-                                steamX + RidanDimensions.Space4.toPx(),
+                                steamX + swayPx,
                                 size.height * 0.14f,
                                 steamX,
                                 size.height * 0.04f

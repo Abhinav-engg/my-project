@@ -1,5 +1,11 @@
 package com.abhinav.ridanai.screens.story
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -15,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,9 +40,12 @@ import com.abhinav.ridanai.theme.RidanShapeTokens
 import com.abhinav.ridanai.theme.RidanTheme
 
 private const val CountdownArcStartDegrees = -90f
-private const val CountdownArcSweepDegrees = 225f
 private const val FullCircleDegrees = 360f
 private const val InnerArcInsetFraction = 0.09f
+private const val CountdownDurationMillis = 5000
+private const val TotalPauseSeconds = 5
+private const val MinCountdownSecond = 1
+private const val AnimationLabelCountdown = "pauseCountdown"
 
 @Composable
 fun FiveSecondPauseIllustration(
@@ -44,6 +54,20 @@ fun FiveSecondPauseIllustration(
     val inkColor = RidanTheme.colors.ink
     val emeraldColor = RidanColors.Emerald
     val redColor = RidanTheme.colors.penaltyRed
+
+    val infiniteTransition = rememberInfiniteTransition(label = AnimationLabelCountdown)
+    val countdownProgress by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = CountdownDurationMillis, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = AnimationLabelCountdown
+    )
+
+    val remainingSeconds = (TotalPauseSeconds - (countdownProgress * TotalPauseSeconds).toInt())
+        .coerceIn(MinCountdownSecond, TotalPauseSeconds)
 
     Box(
         modifier = modifier
@@ -96,7 +120,7 @@ fun FiveSecondPauseIllustration(
                     drawArc(
                         color = emeraldColor,
                         startAngle = CountdownArcStartDegrees,
-                        sweepAngle = CountdownArcSweepDegrees,
+                        sweepAngle = FullCircleDegrees * countdownProgress,
                         useCenter = false,
                         topLeft = arcTopLeft,
                         size = arcSize,
@@ -112,7 +136,7 @@ fun FiveSecondPauseIllustration(
                 }
 
                 Text(
-                    text = stringResource(R.string.intro_pause_countdown_sample),
+                    text = remainingSeconds.toString(),
                     style = RidanTheme.textStyles.Display,
                     color = inkColor
                 )

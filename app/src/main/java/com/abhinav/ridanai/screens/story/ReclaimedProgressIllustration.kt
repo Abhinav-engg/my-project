@@ -1,5 +1,8 @@
 package com.abhinav.ridanai.screens.story
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,11 +18,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -35,11 +41,21 @@ private const val StreakArcStartDegrees = -90f
 private const val StreakArcSweepDegrees = 250f
 private const val FullCircleDegrees = 360f
 private const val SparklineAlpha = 0.72f
+private const val RevealDurationMillis = 850
 
 @Composable
 fun ReclaimedProgressIllustration(
     modifier: Modifier = Modifier
 ) {
+    val revealProgress = remember { Animatable(0f) }
+
+    LaunchedEffect(Unit) {
+        revealProgress.animateTo(
+            targetValue = 1f,
+            animationSpec = tween(durationMillis = RevealDurationMillis, easing = FastOutSlowInEasing)
+        )
+    }
+
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(RidanDimensions.Space16)
@@ -96,7 +112,7 @@ fun ReclaimedProgressIllustration(
                                     .fillMaxWidth()
                                     .height(RidanDimensions.Space20)
                             ) {
-                                val sparkPath = Path().apply {
+                                val fullSparkPath = Path().apply {
                                     moveTo(0f, size.height * 0.90f)
                                     lineTo(size.width * 0.22f, size.height * 0.62f)
                                     lineTo(size.width * 0.42f, size.height * 0.72f)
@@ -104,8 +120,17 @@ fun ReclaimedProgressIllustration(
                                     lineTo(size.width * 0.80f, size.height * 0.44f)
                                     lineTo(size.width, size.height * 0.08f)
                                 }
+                                val pathMeasure = PathMeasure()
+                                pathMeasure.setPath(fullSparkPath, false)
+                                val partialPath = Path()
+                                pathMeasure.getSegment(
+                                    startDistance = 0f,
+                                    stopDistance = pathMeasure.length * revealProgress.value,
+                                    destination = partialPath,
+                                    startWithMoveTo = true
+                                )
                                 drawPath(
-                                    path = sparkPath,
+                                    path = partialPath,
                                     color = RidanColors.Emerald.copy(alpha = SparklineAlpha),
                                     style = Stroke(
                                         width = RidanDimensions.StrokeMedium.toPx(),
@@ -179,7 +204,7 @@ fun ReclaimedProgressIllustration(
                                     drawArc(
                                         color = RidanColors.StreakAmber,
                                         startAngle = StreakArcStartDegrees,
-                                        sweepAngle = StreakArcSweepDegrees,
+                                        sweepAngle = StreakArcSweepDegrees * revealProgress.value,
                                         useCenter = false,
                                         style = Stroke(width = strokePx, cap = StrokeCap.Round)
                                     )
