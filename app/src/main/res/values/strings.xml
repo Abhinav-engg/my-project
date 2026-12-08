@@ -2,6 +2,7 @@
     <string name="app_name">RidanAi</string>
     <string name="brand_name">Ridan</string>
     <string name="action_skip">Skip</string>
+    <string name="action_next">Next</string>
     <string name="status_ready">READY</string>
     <string name="cd_back">Back</string>
     <string name="cd_close">Close</string>
@@ -73,4 +74,32 @@
     <string name="weekly_cap_250_detail">Recommended</string>
     <string name="weekly_cap_500">₹500 / week</string>
     <string name="weekly_cap_500_detail">Up to 10 slips</string>
+
+    <string name="intro_pause_countdown_sample">3</string>
+    <string name="intro_pause_reason_sample">“Finish my exam prep.”</string>
+
+    <string name="intro_metric_reclaimed_label">RECLAIMED TODAY</string>
+    <string name="intro_metric_reclaimed_value">2h 10m</string>
+    <string name="intro_metric_streak_label">DAY STREAK</string>
+    <string name="intro_metric_streak_value">7</string>
+    <string name="intro_metric_urges_label">URGES SURFED</string>
+    <string name="intro_metric_urges_value">12</string>
+    <string name="intro_metric_paid_value">₹0</string>
+    <string name="intro_metric_paid_label">PAID THIS WEEK</string>
+    <string name="intro_metric_under_cap">UNDER CAP</string>
+
+    <string name="intro_penalty_sample_amount">₹50</string>
+    <string name="intro_penalty_meals_share">80% MEALS</string>
+    <string name="intro_penalty_ops_share">20% OPS</string>
+
+    <string name="welcome_eyebrow">GET RID OF THE SCROLL</string>
+    <string name="welcome_title">Take your\ntime back.</string>
+    <string name="welcome_subtitle">Set your daily feed limit in 60 seconds, backed by real locks and real stakes.</string>
+    <string name="welcome_get_started">Get started</string>
+    <string name="welcome_log_in">Log in</string>
+    <string name="welcome_footer_note">No card charged today. Stakes activate only when you unlock.</string>
+
+    <string name="setup_preview_title">Which feeds pull\nyou in?</string>
+    <string name="setup_preview_subtitle">Setup screens are next in the flow.</string>
+    <string name="setup_preview_back">Back to welcome</string>
 </resources>

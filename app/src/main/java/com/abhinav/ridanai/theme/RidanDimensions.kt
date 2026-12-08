@@ -90,6 +90,22 @@ object RidanDimensions {
     val EmptyStateCardMinHeight = 274.dp
     val PenaltyCardMinHeight = 267.dp
     val DarkIllustrationCardHeight = 320.dp
+    val StoryIllustrationHeight = 320.dp
+    val PauseBadgeSize = 46.dp
+    val CountdownRingSize = 164.dp
+    val CountdownLockBadgeSize = 42.dp
+    val CountdownCheckSize = 16.dp
+    val PenaltyCircleSize = 54.dp
+    val IntroCardSampleWidth = 176.dp
+    val IntroCardSampleHeight = 84.dp
+    val IntroPhoneOutlineWidth = 126.dp
+    val IntroPhoneOutlineHeight = 196.dp
+    val IntroStreakRingSize = 24.dp
+    val WelcomeStackWidth = 260.dp
+    val WelcomeStackHeight = 196.dp
+    val WelcomeCardWidth = 112.dp
+    val WelcomeCardHeight = 160.dp
+    val WelcomeCenterLockCircleSize = 68.dp
 
     val SheetHandleWidth = 40.dp
     val SheetHandleHeight = 4.dp
