@@ -11,4 +11,6 @@ object OnboardingDefaults {
     const val CustomReasonMaxLength = 60
     const val RequestedAppNameMaxLength = 60
     const val DefaultBedtimeLockEnabled = true
+    const val TotalSetupSteps = 4
+    const val InitialSetupStep = 1
 }
