@@ -61,6 +61,10 @@ object RidanDimensions {
     val IconContainerSize = 40.dp
     val SmallBadgeOverlaySize = 18.dp
     val EmptyStateIconSize = 62.dp
+    val ConfirmationBadgeSize = 24.dp
+    val IconSizeSmall = 12.dp
+    val IconSizeMedium = 16.dp
+    val IconSizeBrandMark = 18.dp
     val StatusDotSize = 8.dp
     val ChipHeight = 20.dp
     val ChipHorizontalPadding = 10.dp
@@ -97,6 +101,9 @@ object RidanDimensions {
     val AmbientGlowLargeSize = 340.dp
     val AmbientGlowSmallSize = 224.dp
     val AmbientGlowBlurRadius = 64.dp
+    val AmbientGlowEdgeOffset = 80.dp
+    val AmbientGlowTopCenterOffset = 96.dp
+    val AmbientGlowBottomOverlap = 64.dp
 
     val FontSizeDisplay = 34.sp
     val LineHeightDisplay = 40.sp
